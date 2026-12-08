@@ -1,0 +1,1 @@
+0-2s black 03:30 ping; whisper I woke up richer. I don't know why yet. CAPS line Mono top; TIMES green/red,$ white 2-8 06:00 alarm+balance, 02:00/03:30/05:00; 8-14 miss; 14-24 now=start+3-1; 24-30 06:00: hold? GPT+Kokoro+whisper+ffmpeg 9:16 30fps 1080x1920 Q=next hook; ledger pin
