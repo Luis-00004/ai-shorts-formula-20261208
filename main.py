@@ -8,14 +8,21 @@ import os
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-TEXT = (
-    "0-2s black 03:30 ping; whisper I woke up richer. I don't know why yet. "
-    "CAPS line Mono top; TIMES green/red,$ white "
-    "2-8 06:00 alarm+balance, 02:00/03:30/05:00; 8-14 miss; "
-    "14-24 now=start+3-1; 24-30 06:00: hold? "
-    "GPT+Kokoro+whisper+ffmpeg 9:16 30fps 1080x1920 "
-    "Q=next hook; ledger pin"
-)
+# One named segment per lock of the formula; joined with single spaces so
+# the final string is exactly the 280-char gate-approved text.
+# HOOK — hook template (first 2s): stops the scroll, names the mystery.
+HOOK = "0-2s black 03:30 ping; whisper I woke up richer. I don't know why yet."
+# CAPTION — caption system: readable, colour-coded, scannable at a glance.
+CAPTION = "CAPS line Mono top; TIMES green/red,$ white"
+# BEATS — retention beat map: timed checkpoints that re-hook every few seconds.
+BEATS = "2-8 06:00 alarm+balance, 02:00/03:30/05:00; 8-14 miss; 14-24 now=start+3-1; 24-30 06:00: hold?"
+# TOOLS — tool chain: free, reproducible pipeline anyone can run.
+TOOLS = "GPT+Kokoro+whisper+ffmpeg 9:16 30fps 1080x1920"
+# SERIES — loop/retention: open question + ledger pin pulls the next watch.
+SERIES = "Q=next hook; ledger pin"
+
+TEXT = " ".join([HOOK, CAPTION, BEATS, TOOLS, SERIES])
+assert "  " not in TEXT, "segments must join with exactly one space"
 
 
 def main():
